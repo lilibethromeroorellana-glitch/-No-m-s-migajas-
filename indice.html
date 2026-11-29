@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>¡No más migajas! — EcoAcción Arcade · Colegio Benigno Malo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & Pastel Surfaces (Cream #FAF7F0 base requested) */
+      --background: #FAF7F0;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F3EFE3;
+      --surface-container-high: #E8E1CF;
+
+      /* Pastel Theme Cards */
+      --pastel-sage: #E3F1E5;
+      --pastel-pink: #FCE8EF;
+      --pastel-sky: #E2F2FA;
+      --pastel-mustard: #FBF0CC;
+
+      /* Ink (WCAG AA compliant against cream, white & pastels) */
+      --on-surface: #262A24;
+      --on-surface-variant: #52594E;
+
+      /* Rules */
+      --outline: #8D8674;
+      --outline-variant: #DDD5C1;
+
+      /* Brand & Accents (Sage, Pastel Pink/Berry, Sky Blue, Mustard) */
+      --primary: #356B47;
+      --on-primary: #FFFFFF;
+      --primary-container: #CBE4CE;
+      --on-primary-container: #1C3F28;
+
+      --secondary: #B53E6E;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #F7D4E2;
+      --on-secondary-container: #5C1734;
+
+      --tertiary: #207199;
+      --on-tertiary: #FFFFFF;
+      --tertiary-fill: #6EC0E4;
+      --tertiary-container: #CFEBF8;
+      --on-tertiary-container: #13455E;
+
+      --mustard: #8B6000;
+      --mustard-fill: #E8BA38;
+      --mustard-container: #F7E5A8;
+      --on-mustard-container: #4E3500;
+
+      /* Semantic */
+      --positive: #2E7D4A;
+      --warning: #B56E00;
+      --error: #C23636;
+      --on-error: #FFFFFF;
+      --focus: #356B47;
+
+      /* Data & Canvas Palette */
+      --data-1: #356B47;
+      --data-2: #B53E6E;
+      --data-3: #207199;
+      --data-4: #C78900;
+      --cancha-blue: #3C7DA6;
+      --cancha-line: #FFFFFF;
+      --pigeon-body: #EDEAE1;
+      --pigeon-wing: #C5C1B8;
+      --pigeon-beak: #E89E38;
+      --pigeon-cheek: #F2A2B8;
+      --overlay-scrim: rgb(38 42 36 / 0.52);
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Radii (Sticker pills & soft slabs) */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Tinted Shadows */
+      --shadow-sage: 0 6px 20px rgb(53 107 71 / 0.14);
+      --shadow-sage-deep: 0 10px 28px rgb(53 107 71 / 0.24);
+      --shadow-pink: 0 6px 20px rgb(181 62 110 / 0.15);
+      --shadow-pink-deep: 0 10px 28px rgb(181 62 110 / 0.26);
+      --shadow-sky: 0 6px 20px rgb(32 113 153 / 0.15);
+      --shadow-mustard: 0 6px 20px rgb(139 96 0 / 0.14);
+      --shadow-sticker: 0 4px 0 rgb(38 42 36 / 0.09);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Subtle Editorial Polka Dot Background */
+    body {
+      background-image: radial-gradient(var(--outline-variant) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 62ch;
+    }
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Pills & Badges */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill-tag.is-pink { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .pill-tag.is-sky { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .pill-tag.is-mustard { background: var(--mustard-container); color: var(--on-mustard-container); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sage);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-sage-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-sky {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-mustard {
+      background: var(--mustard-container);
+      color: var(--on-mustard-container);
+      box-shadow: var(--shadow-mustard);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sage);
+    }
+    .card.tone-pink { box-shadow: var(--shadow-pink); }
+    .card.tone-sky { box-shadow: var(--shadow-sky); }
+    .card.tone-mustard { box-shadow: var(--shadow-mustard); }
+
+    /* Hero Masthead */
+    .hero-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sage);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .slogan-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .slogan-pill {
+      background: var(--pastel-mustard);
+      color: var(--on-mustard-container);
+      padding: 0.4rem 1rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .slogan-en {
+      color: var(--on-surface-variant);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* Animated Stickers Showcase */
+    .hero-stickers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .sticker-badge {
+      background: var(--pastel-sage);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-sticker);
+      border: 3px solid var(--surface-container-low);
+      transform: rotate(-2deg);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .sticker-badge.is-student {
+      background: var(--pastel-sky);
+      transform: rotate(2.5deg);
+    }
+    .sticker-badge:hover { transform: scale(1.04) rotate(0deg); }
+    .sticker-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .float-bob {
+      animation: kawaiiBob 3.2s var(--ease-in-out) infinite;
+    }
+    .float-bob-delay {
+      animation: kawaiiBob 3.6s var(--ease-in-out) infinite 0.7s;
+    }
+    @keyframes kawaiiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Arcade Scoreboard HUD + Quick Jump Nav */
+    .arcade-hud {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .hud-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded-full);
+    }
+    .hud-chip strong {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: var(--pop-scale);
+    }
+
+    /* Section Header Layout */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .score-pill-live {
+      background: var(--pastel-mustard);
+      color: var(--on-mustard-container);
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* 1. Runner Game */
+    .runner-stage-wrap {
+      position: relative;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--pastel-sky);
+      border: 3px solid var(--outline-variant);
+    }
+    #runner-canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .runner-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .runner-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* 2-Column Arcade Grid for Puzzle + Catcher */
+    .arcade-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* 2. Eco-Puzzle */
+    .puzzle-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .pill-input, .pill-select {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .pill-select { padding-right: 2.25rem; }
+    .pill-input:focus, .pill-select:focus, .area-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .area-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+
+    .puzzle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .puzzle-board {
+      display: grid;
+      gap: 6px;
+      background: var(--surface-container-high);
+      padding: 10px;
+      border-radius: var(--rounded);
+      width: min(100%, 340px);
+      aspect-ratio: 1 / 1;
+      touch-action: manipulation;
+    }
+    .puzzle-tile {
+      border: 0;
+      padding: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sticker);
+      transition: transform var(--dur-micro) var(--ease-bounce);
+      min-height: 44px;
+    }
+    .puzzle-tile:hover:not(.is-empty) { transform: scale(1.03); }
+    .puzzle-tile.is-empty {
+      background: transparent;
+      box-shadow: none;
+      cursor: default;
+    }
+    .puzzle-tile canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tile-num {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: var(--rounded-full);
+      opacity: 0.85;
+    }
+    .puzzle-ref-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      width: 100%;
+      justify-content: space-between;
+    }
+    #puzzle-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 2px solid var(--surface-container-low);
+    }
+
+    /* 3. Clasificador Táctil Eco-Basura */
+    .sorter-arena {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .sorter-item-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+      position: relative;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    .waste-card-draggable {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+      max-width: 280px;
+    }
+    .waste-card-draggable:active { cursor: grabbing; transform: scale(1.04); }
+    .waste-formula {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--pastel-mustard);
+      color: var(--on-mustard-container);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .eco-bin-btn {
+      min-height: 132px;
+      border-radius: var(--rounded);
+      border: 3px dashed var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .eco-bin-btn:hover { transform: var(--lift); }
+    .eco-bin-btn.bin-plastic { background: var(--pastel-sky); border-color: var(--tertiary); color: var(--on-tertiary-container); }
+    .eco-bin-btn.bin-paper { background: var(--pastel-mustard); border-color: var(--mustard); color: var(--on-mustard-container); }
+    .eco-bin-btn.bin-organic { background: var(--pastel-sage); border-color: var(--primary); color: var(--on-primary-container); }
+    .eco-bin-btn.is-drop-target { transform: scale(1.06); box-shadow: var(--shadow-sage-deep); }
+
+    /* 4. Atrapa la Paloma (Whack-a-Pigeon) */
+    .catcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .catcher-hole {
+      min-height: 98px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--pastel-sky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      padding: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .catcher-hole:active { transform: scale(0.95); }
+    .catcher-hole.has-pigeon { background: var(--pastel-mustard); border-color: var(--mustard); }
+    .catcher-hole.has-golden { background: var(--pastel-pink); border-color: var(--secondary); }
+    .catcher-hole.has-student { background: var(--pastel-sage); border-color: var(--primary); }
+    .hole-zone-label {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      position: absolute;
+      top: 4px;
+      left: 6px;
+    }
+    .pop-sprite {
+      animation: popUp var(--dur-short) var(--ease-bounce);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    @keyframes popUp {
+      from { transform: translateY(18px) scale(0.75); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* 5. Calculadora / Simulador Cinemático MRU */
+    .physics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .physics-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .dual-control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .physics-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .physics-kpi-box {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .physics-kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .physics-visuals {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cancha-track {
+      background: var(--cancha-blue);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary);
+      position: relative;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      overflow: hidden;
+    }
+    .track-lane {
+      position: relative;
+      height: 76px;
+      border-bottom: 3px dashed var(--cancha-line);
+      display: flex;
+      align-items: flex-end;
+    }
+    .walking-pigeon {
+      position: absolute;
+      bottom: 4px;
+      left: 0%;
+      transform: translateX(-15%);
+      transition: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .track-bin {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .track-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding-top: 4px;
+    }
+    .chart-box {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+
+    /* 6. Muro de Memes e Historias */
+    .meme-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .meme-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .meme-card:hover { transform: var(--lift); }
+    .meme-card.tone-sage { background: var(--pastel-sage); box-shadow: var(--shadow-sage); }
+    .meme-card.tone-pink { background: var(--pastel-pink); box-shadow: var(--shadow-pink); }
+    .meme-card.tone-sky { background: var(--pastel-sky); box-shadow: var(--shadow-sky); }
+    .meme-card.tone-mustard { background: var(--pastel-mustard); box-shadow: var(--shadow-mustard); }
+    .meme-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .meme-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .meme-quote {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .meme-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .meme-btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-container-low);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    .meme-btn-sm:hover { transform: var(--pop-scale); }
+    .meme-btn-sm.is-liked {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .meme-composer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .composer-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* 7. Diploma Interactivo */
+    .diploma-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .diploma-preview {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 6px double var(--primary);
+      box-shadow: var(--shadow-sage-deep);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+    }
+    .diploma-ribbon {
+      background: var(--pastel-mustard);
+      color: var(--on-mustard-container);
+      padding: 0.35rem 1.2rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .diploma-recipient {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.3rem);
+      color: var(--secondary);
+      border-bottom: 3px dotted var(--outline-variant);
+      padding: 0 var(--space-md) var(--space-xs);
+      min-width: 70%;
+    }
+    .diploma-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .diploma-sigs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--space-md);
+      align-items: end;
+      width: 100%;
+      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--surface-container-high);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline status toast/message */
+    .status-note {
+      font-size: 0.875rem;
+      font-weight: 700;
+      min-height: 1.4em;
+      color: var(--primary);
+    }
+    .status-note.is-error { color: var(--error); }
+
+    /* Footer */
+    .arcade-footer {
+      text-align: center;
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-banner { grid-template-columns: 1fr; }
+      .physics-grid { grid-template-columns: 1fr; }
+      .diploma-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .hero-banner { padding: var(--space-lg); }
+      .card { padding: var(--space-md); }
+      .bins-grid { grid-template-columns: 1fr; }
+      .eco-bin-btn { min-height: 82px; flex-direction: row; justify-content: flex-start; padding: var(--space-sm) var(--space-md); }
+      .composer-row { grid-template-columns: 1fr; }
+      .diploma-sigs { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    @media print {
+      body { background: var(--surface-container-low); }
+      body > .page-grid > *:not(#sec-diploma) { display: none !important; }
+      #sec-diploma .diploma-controls-col,
+      #sec-diploma .section-head { display: none !important; }
+      .diploma-shell { grid-template-columns: 1fr !important; }
+      .diploma-preview { box-shadow: none !important; width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO MASTHEAD -->
+    <header class="hero-banner">
+      <div class="hero-copy">
+        <span class="pill-tag">Colegio de Bachillerato Benigno Malo · 1.º BGU «C» · Grupo 5 · Cuenca</span>
+        <h1 class="display">¡No más <em>migajas</em>! EcoAcción Arcade</h1>
+        <div class="slogan-row">
+          <span class="slogan-pill">«Un mundo sin migajas es mejor»</span>
+          <span class="slogan-en">A world without crumbs is better</span>
+        </div>
+        <p class="subhead">
+          Cinco retos interactivos, muro comunitario de memes y diploma digital para transformar la cancha azul y los patios del colegio en un espacio libre de plásticos y desechos.
+        </p>
+        <div class="quick-nav">
+          <a class="nav-pill" href="#sec-runner"><i data-lucide="bird" width="16" height="16"></i> Vuelo Pro</a>
+          <a class="nav-pill" href="#sec-puzzle"><i data-lucide="puzzle" width="16" height="16"></i> Eco-Puzzle</a>
+          <a class="nav-pill" href="#sec-sorter"><i data-lucide="recycle" width="16" height="16"></i> Clasificador</a>
+          <a class="nav-pill" href="#sec-catcher"><i data-lucide="target" width="16" height="16"></i> Atrapa Paloma</a>
+          <a class="nav-pill" href="#sec-physics"><i data-lucide="ruler" width="16" height="16"></i> Pasos MRU</a>
+          <a class="nav-pill" href="#sec-memes"><i data-lucide="message-square-heart" width="16" height="16"></i> Memes</a>
+          <a class="nav-pill" href="#sec-diploma"><i data-lucide="award" width="16" height="16"></i> Diploma</a>
+        </div>
+      </div>
+
+      <div class="hero-stickers">
+        <div class="sticker-badge float-bob">
+          <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="105" rx="34" ry="7" fill="var(--outline-variant)" opacity="0.5"/>
+            <!-- Chubby Kawaii Pigeon -->
+            <path d="M36 74 C32 45, 50 28, 70 32 C84 35, 92 50, 90 70 C89 88, 72 96, 56 96 C41 96, 37 86, 36 74 Z" fill="var(--pigeon-body)" stroke="var(--on-surface)" stroke-width="3"/>
+            <!-- Wing -->
+            <path d="M52 58 C65 55, 79 65, 74 80 C68 88, 52 86, 48 74 Z" fill="var(--pigeon-wing)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <!-- Sage Eco Scarf -->
+            <path d="M44 48 Q62 56 80 48 L84 56 Q62 64 40 56 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <!-- Leaf Beret -->
+            <path d="M46 31 C46 19, 72 19, 74 31 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <path d="M60 22 Q68 12 75 18 Q68 24 60 22 Z" fill="var(--positive)" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Kawaii Eyes & Cheeks -->
+            <circle cx="52" cy="40" r="3.5" fill="var(--on-surface)"/>
+            <circle cx="51" cy="39" r="1.2" fill="var(--surface-container-low)"/>
+            <circle cx="71" cy="40" r="3.5" fill="var(--on-surface)"/>
+            <circle cx="70" cy="39" r="1.2" fill="var(--surface-container-low)"/>
+            <ellipse cx="46" cy="44" rx="4" ry="2.4" fill="var(--pigeon-cheek)"/>
+            <ellipse cx="77" cy="44" rx="4" ry="2.4" fill="var(--pigeon-cheek)"/>
+            <!-- Beak -->
+            <polygon points="58,41 66,41 62,47" fill="var(--pigeon-beak)" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Little Feet -->
+            <path d="M52 96 L52 103 M48 103 L56 103 M68 96 L68 103 M64 103 L72 103" stroke="var(--pigeon-beak)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="sticker-caption">Palomita Eco-Guardiana</span>
+        </div>
+
+        <div class="sticker-badge is-student float-bob-delay">
+          <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="106" rx="32" ry="6" fill="var(--outline-variant)" opacity="0.5"/>
+            <!-- Student Body (Benigno Malo Blue Jacket) -->
+            <path d="M36 102 C36 74, 46 66, 60 66 C74 66, 84 74, 84 102 Z" fill="var(--cancha-blue)" stroke="var(--on-surface)" stroke-width="3"/>
+            <path d="M54 66 L60 80 L66 66" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Head -->
+            <circle cx="60" cy="44" r="21" fill="var(--pastel-mustard)" stroke="var(--on-surface)" stroke-width="3"/>
+            <!-- Hair -->
+            <path d="M38 43 C38 23, 82 23, 82 43 C76 33, 66 31, 60 33 C52 31, 44 34, 38 43 Z" fill="var(--on-surface)"/>
+            <!-- Kawaii Eyes & Smile -->
+            <circle cx="52" cy="45" r="3" fill="var(--on-surface)"/>
+            <circle cx="68" cy="45" r="3" fill="var(--on-surface)"/>
+            <ellipse cx="46" cy="50" rx="3.8" ry="2.2" fill="var(--pigeon-cheek)"/>
+            <ellipse cx="74" cy="50" rx="3.8" ry="2.2" fill="var(--pigeon-cheek)"/>
+            <path d="M56 52 Q60 56 64 52" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Reusable Tomatodo Bottle in Hand -->
+            <rect x="82" y="70" width="14" height="24" rx="5" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <rect x="85" y="65" width="8" height="5" rx="2" fill="var(--mustard-fill)" stroke="var(--on-surface)" stroke-width="2"/>
+          </svg>
+          <span class="sticker-caption">Patrulla 1.º BGU «C»</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- GLOBAL ARCADE HUD -->
+    <section class="arcade-hud" aria-label="Marcador general de campaña">
+      <div class="hud-stats">
+        <div class="hud-chip">
+          <i data-lucide="sparkles" width="18" height="18" style="color: var(--primary);"></i>
+          <span class="label-mono">Puntos EcoAcción:</span>
+          <strong id="hud-total-score">0</strong>
+        </div>
+        <div class="hud-chip">
+          <i data-lucide="trophy" width="18" height="18" style="color: var(--secondary);"></i>
+          <span class="label-mono">Récord Vuelo:</span>
+          <strong id="hud-runner-best">0</strong>
+        </div>
+        <div class="hud-chip">
+          <i data-lucide="medal" width="18" height="18" style="color: var(--tertiary);"></i>
+          <span class="label-mono">Nivel:</span>
+          <strong id="hud-rank-label">Aprendiz</strong>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <button type="button" class="btn btn-ghost" id="btn-sound-toggle" onclick="toggleSound()" aria-pressed="true">
+          <i data-lucide="volume-2" width="18" height="18"></i>
+          <span id="sound-label">Sonido: ON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- JUEGO 1: VUELO ECO-PALOMA PRO -->
+    <section class="card" id="sec-runner">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="pill-tag">Juego 1 · Runner Infinito</span>
+          <h2 class="section-title">Vuelo Eco-Paloma Pro</h2>
+          <p class="subhead">Salta o vuela sobre fundas plásticas y botellas PET de la cancha azul. Recolecta migajas (+10 pts) y recipientes de reciclaje (+25 pts).</p>
+        </div>
+        <div class="score-pill-live">
+          <span>Puntos: <strong id="runner-score">0</strong></span>
+          <span>·</span>
+          <span>Récord: <strong id="runner-best">0</strong></span>
+        </div>
+      </div>
+
+      <div class="runner-stage-wrap">
+        <canvas id="runner-canvas" width="960" height="300" aria-label="Juego Vuelo Eco-Paloma Pro"></canvas>
+      </div>
+
+      <div class="runner-controls-bar">
+        <div class="runner-stats-row">
+          <button type="button" class="btn btn-primary" id="btn-runner-start" onclick="startRunnerGame()">
+            <i data-lucide="play" width="18" height="18"></i>
+            <span>Iniciar / Reiniciar Vuelo</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="triggerRunnerJump()">
+            <i data-lucide="arrow-up" width="18" height="18"></i>
+            <span>Saltar / Impulso (Espacio)</span>
+          </button>
+        </div>
+        <div class="label-mono" id="runner-speed-readout">Velocidad: 1.0x · Toca la pantalla o pulsa Espacio</div>
+      </div>
+    </section>
+
+    <!-- JUEGOS 2 Y 4 EN PAR DE TARJETAS -->
+    <div class="arcade-pair">
+
+      <!-- JUEGO 2: ROMPECABEZAS ECO-PALOMA -->
+      <section class="card tone-sky" id="sec-puzzle">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="pill-tag is-sky">Juego 2 · Eco-Puzzle Deslizante</span>
+            <h2 class="section-title">Rompecabezas Eco-Paloma</h2>
+            <p class="subhead">Desliza las fichas hasta armar la escena kawaii de la palomita y la cancha azul.</p>
+          </div>
+        </div>
+
+        <div class="puzzle-toolbar">
+          <div class="field-group">
+            <label for="puzzle-scene">Escena</label>
+            <select id="puzzle-scene" class="pill-select" onchange="initPuzzle()">
+              <option value="pigeon">Palomita Eco-Guardiana</option>
+              <option value="cancha">Cancha Azul Limpia</option>
+              <option value="patrol">Patrulla Verde Benigno</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="puzzle-size">Dificultad</label>
+            <select id="puzzle-size" class="pill-select" onchange="initPuzzle()">
+              <option value="3">Fácil (3×3)</option>
+              <option value="4">Reto (4×4)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-sky" onclick="initPuzzle()">
+            <i data-lucide="shuffle" width="18" height="18"></i>
+            <span>Mezclar</span>
+          </button>
+        </div>
+
+        <div class="puzzle-layout">
+          <div class="puzzle-ref-wrap">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span class="label-mono">Tiempo: <strong id="puzzle-timer">00:00</strong> · Movs: <strong id="puzzle-moves">0</strong></span>
+              <span class="label-mono" id="puzzle-best-label">Mejor marca: —</span>
+            </div>
+            <canvas id="puzzle-preview" width="120" height="120" aria-label="Vista previa de la imagen a armar"></canvas>
+          </div>
+
+          <div id="puzzle-board" class="puzzle-board" role="grid" aria-label="Tablero del rompecabezas deslizante"></div>
+          <div class="status-note" id="puzzle-status">Toca una ficha junto al espacio vacío para deslizarla.</div>
+        </div>
+      </section>
+
+      <!-- JUEGO 4: ATRAPA LA PALOMA -->
+      <section class="card tone-pink" id="sec-catcher">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="pill-tag is-pink">Juego 4 · Agilidad Táctil</span>
+            <h2 class="section-title">Atrapa la Paloma</h2>
+            <p class="subhead">Toca a las palomitas traviesas antes de que acaben con las migajas (30 s). Evita tocar a la Patrulla Verde.</p>
+          </div>
+        </div>
+
+        <div class="runner-controls-bar" style="margin-top:0; margin-bottom: var(--space-md);">
+          <div class="score-pill-live">
+            <span>Tiempo: <strong id="catcher-time">30</strong>s</span>
+            <span>·</span>
+            <span>Puntos: <strong id="catcher-score">0</strong></span>
+            <span>·</span>
+            <span>Récord: <strong id="catcher-best">0</strong></span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-catcher-start" onclick="startCatcherGame()">
+            <i data-lucide="zap" width="18" height="18"></i>
+            <span>¡Jugar 30s!</span>
+          </button>
+        </div>
+
+        <div class="catcher-grid" id="catcher-grid"></div>
+        <div class="status-note" id="catcher-status" style="margin-top: var(--space-sm);">Pulsa «¡Jugar 30s!» para vigilar el patio del colegio.</div>
+      </section>
+
+    </div>
+
+    <!-- JUEGO 3: CLASIFICADOR TÁCTIL ECO-BASURA -->
+    <section class="card tone-mustard" id="sec-sorter">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="pill-tag is-mustard">Juego 3 · Contrarreloj Química Verde</span>
+          <h2 class="section-title">Clasificador Táctil Eco-Basura</h2>
+          <p class="subhead">Arrastra el residuo del bar escolar hacia su contenedor correcto o toca directamente el tacho en 45 segundos.</p>
+        </div>
+        <div class="score-pill-live">
+          <span>Tiempo: <strong id="sorter-time">45</strong>s</span>
+          <span>·</span>
+          <span>Puntos: <strong id="sorter-score">0</strong></span>
+          <span>·</span>
+          <span>Racha: <strong id="sorter-streak">0</strong>x</span>
+        </div>
+      </div>
+
+      <div class="sorter-arena">
+        <div class="sorter-item-stage" id="sorter-stage">
+          <div id="sorter-active-card" class="waste-card-draggable" role="button" tabindex="0" aria-label="Residuo por clasificar">
+            <span class="label-mono" id="sorter-item-tag">MUESTRA DEL BAR ESCOLAR</span>
+            <strong id="sorter-item-name" style="font-size: 1.2rem;">Listo para clasificar</strong>
+            <span class="waste-formula" id="sorter-item-formula">Pulsa Iniciar</span>
+          </div>
+          <div class="status-note" id="sorter-feedback">Cada acierto suma +15 pts (+bono de racha). ¡Conoce los polímeros del colegio!</div>
+          <button type="button" class="btn btn-primary" id="btn-sorter-start" onclick="startSorterGame()">
+            <i data-lucide="play" width="18" height="18"></i>
+            <span>Iniciar Contrarreloj (45s)</span>
+          </button>
+        </div>
+
+        <div class="bins-grid">
+          <button type="button" class="eco-bin-btn bin-plastic" data-bin="plastic" onclick="handleBinSort('plastic')">
+            <i data-lucide="milk" width="32" height="32"></i>
+            <div style="text-align:inherit;">
+              <strong style="display:block;">Plásticos y Envases</strong>
+              <span class="label-mono">PET · PP · PS · BOPP</span>
+            </div>
+          </button>
+
+          <button type="button" class="eco-bin-btn bin-paper" data-bin="paper" onclick="handleBinSort('paper')">
+            <i data-lucide="file-text" width="32" height="32"></i>
+            <div style="text-align:inherit;">
+              <strong style="display:block;">Papel y Cartón</strong>
+              <span class="label-mono">Hojas · Cajas · Folletos</span>
+            </div>
+          </button>
+
+          <button type="button" class="eco-bin-btn bin-organic" data-bin="organic" onclick="handleBinSort('organic')">
+            <i data-lucide="leaf" width="32" height="32"></i>
+            <div style="text-align:inherit;">
+              <strong style="display:block;">Restos Orgánicos</strong>
+              <span class="label-mono">Migajas · Fruta · PLA</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGO / HERRAMIENTA 5: SIMULADOR DE PASOS CINEMÁTICOS (FÍSICA MRU) -->
+    <section class="card tone-sky" id="sec-physics">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="pill-tag is-sky">Herramienta 5 · Física 1.º BGU (MRU)</span>
+          <h2 class="section-title">Simulador de Pasos Cinemáticos</h2>
+          <p class="subhead">Calcula tu ruta de reciclaje en la cancha azul (10 m a 15 m). Ajusta distancia o pasos para hallar rapidez media y ver la gráfica posición–tiempo.</p>
+        </div>
+        <button type="button" class="btn btn-sky" id="btn-sim-walk" onclick="runPhysicsSimulation()">
+          <i data-lucide="footprints" width="18" height="18"></i>
+          <span>Animar Recorrido</span>
+        </button>
+      </div>
+
+      <div class="physics-grid">
+        <div class="physics-controls">
+          <div class="field-group">
+            <label for="slider-distance">Distancia al Punto Verde (metros: 10 – 15 m)</label>
+            <div class="dual-control-row">
+              <input type="range" id="slider-distance" min="10" max="15" step="0.5" value="12.5" oninput="syncDistanceFromSlider(this.value)">
+              <input type="number" id="input-distance" class="pill-input" min="10" max="15" step="0.5" value="12.5" oninput="syncDistanceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="slider-steps">Número de pasos hasta el basurero (10 – 30 pasos)</label>
+            <div class="dual-control-row">
+              <input type="range" id="slider-steps" min="10" max="30" step="1" value="18" oninput="syncStepsFromSlider(this.value)">
+              <input type="number" id="input-steps" class="pill-input" min="10" max="30" step="1" value="18" oninput="syncStepsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="slider-time">Tiempo de caminata constante t (segundos: 5 – 25 s)</label>
+            <div class="dual-control-row">
+              <input type="range" id="slider-time" min="5" max="25" step="0.5" value="10" oninput="syncTimeFromSlider(this.value)">
+              <input type="number" id="input-time" class="pill-input" min="5" max="25" step="0.5" value="10" oninput="syncTimeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="physics-kpis">
+            <div class="physics-kpi-box">
+              <span class="label-mono">Rapidez media (v = d/t)</span>
+              <span class="physics-kpi-val" id="phys-speed">1.25 m/s</span>
+            </div>
+            <div class="physics-kpi-box">
+              <span class="label-mono">Longitud de paso</span>
+              <span class="physics-kpi-val" id="phys-stride">0.69 m</span>
+            </div>
+            <div class="physics-kpi-box">
+              <span class="label-mono">Equivalente en km/h</span>
+              <span class="physics-kpi-val" id="phys-kmh">4.50 km/h</span>
+            </div>
+            <div class="physics-kpi-box">
+              <span class="label-mono">Ritmo de patrulla</span>
+              <span class="physics-kpi-val" id="phys-cadence">1.80 p/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="physics-visuals">
+          <div class="cancha-track">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="label-mono" style="color:var(--on-primary);">Cancha Azul · Origen (0,0) → Punto Verde</span>
+              <span class="label-mono" style="color:var(--on-primary);" id="phys-live-pos">x = 0.0 m</span>
+            </div>
+
+            <div class="track-lane">
+              <div class="walking-pigeon" id="walking-pigeon">
+                <svg width="52" height="52" viewBox="0 0 120 120" aria-hidden="true">
+                  <path d="M36 74 C32 45, 50 28, 70 32 C84 35, 92 50, 90 70 C89 88, 72 96, 56 96 C41 96, 37 86, 36 74 Z" fill="var(--pigeon-body)" stroke="var(--on-surface)" stroke-width="4"/>
+                  <path d="M52 58 C65 55, 79 65, 74 80 C68 88, 52 86, 48 74 Z" fill="var(--pigeon-wing)" stroke="var(--on-surface)" stroke-width="3"/>
+                  <path d="M44 48 Q62 56 80 48 L84 56 Q62 64 40 56 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+                  <circle cx="71" cy="40" r="4" fill="var(--on-surface)"/>
+                  <polygon points="88,41 102,44 88,49" fill="var(--pigeon-beak)" stroke="var(--on-surface)" stroke-width="3"/>
+                  <path d="M52 96 L52 106 M68 96 L68 106" stroke="var(--pigeon-beak)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="track-bin">
+                <svg width="44" height="50" viewBox="0 0 60 70" aria-hidden="true">
+                  <rect x="10" y="18" width="40" height="46" rx="8" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="3"/>
+                  <rect x="6" y="10" width="48" height="10" rx="5" fill="var(--mustard-fill)" stroke="var(--surface-container-low)" stroke-width="2.5"/>
+                  <circle cx="30" cy="40" r="9" fill="var(--surface-container-low)"/>
+                  <path d="M26 40 L30 35 L34 40 M30 35 L30 45" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="track-ticks">
+              <span>0 m</span>
+              <span>5 m</span>
+              <span>10 m</span>
+              <span id="phys-max-tick">12.5 m</span>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-xs);">
+              <strong style="font-size:0.95rem;">Gráfica Posición vs. Tiempo (MRU: d = v · t)</strong>
+              <span class="label-mono">Pendiente = <span id="phys-slope-lbl">1.25</span> m/s</span>
+            </div>
+            <svg id="physics-chart-svg" viewBox="0 0 460 170" style="width:100%; height:auto; display:block;" aria-label="Gráfica posición tiempo de movimiento rectilíneo uniforme"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MURO DE MEMES E HISTORIAS INTERACTIVO -->
+    <section id="sec-memes">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="pill-tag is-pink">Muro de Memes e Historias</span>
+          <h2 class="section-title">Humor EcoAcción del Patio</h2>
+          <p class="subhead">Copia las frases oficiales del Grupo 5, deja tu «Me gusta» o publica tu propio meme y compromiso ambiental para el curso.</p>
+        </div>
+        <div class="score-pill-live" id="memes-count-badge">6 historias en el muro</div>
+      </div>
+
+      <div class="meme-wall-grid" id="meme-wall-grid"></div>
+
+      <form class="meme-composer" onsubmit="submitCustomMeme(event)">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 style="margin:0; font-size:1.2rem; font-weight:800;">Publica tu Frase / Meme del 1.º BGU «C»</h3>
+          <span class="pill-tag is-mustard">Se guarda automáticamente en tu sesión</span>
+        </div>
+
+        <div class="composer-row">
+          <div class="field-group">
+            <label for="meme-author">Tu nombre o apodo (y título corto)</label>
+            <input type="text" id="meme-author" class="pill-input" maxlength="50" placeholder="Ej: Mateo · El del tomatodo">
+          </div>
+          <div class="field-group">
+            <label for="meme-tone">Color de tarjeta</label>
+            <select id="meme-tone" class="pill-select">
+              <option value="sage">Verde Salvia</option>
+              <option value="pink">Rosa Pastel</option>
+              <option value="sky">Celeste</option>
+              <option value="mustard">Mostaza</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="meme-text">Tu frase, meme o compromiso ambiental</label>
+          <textarea id="meme-text" class="area-input" maxlength="220" placeholder="Escribe aquí tu meme ecológico o reto para dejar la cancha azul sin migajas…"></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+          <span class="status-note" id="meme-form-status"></span>
+          <button type="submit" class="btn btn-secondary">
+            <i data-lucide="send" width="18" height="18"></i>
+            <span>Publicar en el Muro</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DIPLOMA DE CAMPEÓN ECO-PALOMA -->
+    <section class="card" id="sec-diploma">
+      <div class="section-head">
+        <div class="section-head-text">
+          <span class="pill-tag is-mustard">Reconocimiento Oficial Grupo 5</span>
+          <h2 class="section-title">Diploma de Campeón Eco-Paloma</h2>
+          <p class="subhead">Personaliza tu certificado con tus puntos acumulados en el arcade y descárgalo o imprímelo como recuerdo de la campaña.</p>
+        </div>
+      </div>
+
+      <div class="diploma-shell">
+        <div class="diploma-controls-col" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="field-group">
+            <label for="diploma-name-input">Nombre completo del estudiante / jugador</label>
+            <input type="text" id="diploma-name-input" class="pill-input" maxlength="60" value="Estudiante Benigno Malo" oninput="updateDiplomaPreview()">
+          </div>
+
+          <div class="field-group">
+            <label for="diploma-course-input">Curso / Paralelo</label>
+            <input type="text" id="diploma-course-input" class="pill-input" maxlength="40" value="1.º BGU «C»" oninput="updateDiplomaPreview()">
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="downloadDiplomaPng()">
+              <i data-lucide="download" width="18" height="18"></i>
+              <span>Descargar Diploma PNG</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="printDiploma()">
+              <i data-lucide="printer" width="18" height="18"></i>
+              <span>Imprimir</span>
+            </button>
+          </div>
+          <div class="status-note" id="diploma-status">Tus puntos se actualizan automáticamente mientras juegas.</div>
+        </div>
+
+        <div class="diploma-preview" id="diploma-preview">
+          <span class="diploma-ribbon">Colegio de Bachillerato «Benigno Malo» · Cuenca, Ecuador</span>
+          <h3 style="margin:0; font-size:1.5rem; font-weight:900; color:var(--primary);">CERTIFICADO DE HONOR ECO-PALOMA</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">El Grupo N.º 5 de 1.º BGU «C» otorga el presente reconocimiento a:</p>
+
+          <div class="diploma-recipient" id="diploma-name-display">Estudiante Benigno Malo</div>
+
+          <p style="margin:0; max-width:46ch;">
+            Estudiante de <strong id="diploma-course-display">1.º BGU «C»</strong>, por su destacada participación en la campaña ambiental «¡No más migajas! — EcoAcción» y su compromiso con una cancha azul limpia.
+          </p>
+
+          <div class="diploma-stats-bar">
+            <span class="pill-tag" id="diploma-points-badge">0 Puntos EcoAcción</span>
+            <span class="pill-tag is-pink" id="diploma-rank-badge">Rango: Aprendiz</span>
+            <span class="pill-tag is-sky">Noviembre 2026</span>
+          </div>
+
+          <div class="diploma-sigs">
+            <div>
+              <strong>Grupo 5 · 1.º BGU «C»</strong><br>
+              <span>E. Quito · M. Quito · G. Ramón · M. Quezada · E. Romero</span>
+            </div>
+            <div>
+              <svg width="56" height="56" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" fill="var(--pastel-mustard)" stroke="var(--mustard)" stroke-width="4" stroke-dasharray="6 3"/>
+                <circle cx="40" cy="40" r="24" fill="var(--primary)"/>
+                <path d="M30 41 L37 48 L52 33" fill="none" stroke="var(--on-primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <strong>«Un mundo sin migajas es mejor»</strong><br>
+              <span>A world without crumbs is better</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="arcade-footer">
+      <p style="margin:0 0 var(--space-xs);">
+        <strong>Colegio de Bachillerato «Benigno Malo»</strong> · Proyecto Interdisciplinar «Eco-Acción» · 1.º BGU «C» — Grupo 5 (Cuenca, Ecuador).
+      </p>
+      <p style="margin:0;">
+        Basado en los datos reales del informe de Química Verde (PET, PP, PS, EPS, PLA) y Logística Cinemática (MRU) del curso.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // THEME HELPER (Reads CSS custom properties from :root for Canvas & SVG)
+    // =========================================================================
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#356B47';
+    }
+
+    function roundedPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE (window.notebookAppApi)
+    // =========================================================================
+    const OFFICIAL_MEMES = [
+      {
+        id: 'official-1',
+        title: `Tu ex tardó menos…`,
+        text: `Tu ex tardó menos en superarte que una botella PET de Agua Vivant (RIC 1) en degradarse: entre 100 y 500 años en la cancha azul. ¡No seas como tu ex, recicla!`,
+        tone: 'pink',
+        likes: 24,
+        official: true
+      },
+      {
+        id: 'official-2',
+        title: `La Tierra soportando…`,
+        text: `La Tierra soportando 400 años de vasos Vacán y viandas Plasti Útil del bar escolar mientras tú dices «por una migajita en el suelo no pasa nada».`,
+        tone: 'sage',
+        likes: 31,
+        official: true
+      },
+      {
+        id: 'official-3',
+        title: `Te di todo mi oxígeno…`,
+        text: `El árbol del patio: «Te di todo mi oxígeno, sombra en el receso y aire limpio… y tú me dejas tus envoltorios metalizados de Nucita en la raíz».`,
+        tone: 'sky',
+        likes: 28,
+        official: true
+      },
+      {
+        id: 'official-4',
+        title: `No me dice que me quiere…`,
+        text: `No me dice que me quiere, pero recoge su basura del patio y camina 15 metros en Movimiento Rectilíneo Uniforme hasta el Punto Verde. Eso sí es amor verdadero.`,
+        tone: 'mustard',
+        likes: 35,
+        official: true
+      },
+      {
+        id: 'official-5',
+        title: `Confucio`,
+        text: `Confucio dijo: «Quien arroja una funda plástica al suelo del Benigno Malo alimenta a la paloma equivocada; quien usa su tomatodo conquista la paz del planeta».`,
+        tone: 'sage',
+        likes: 19,
+        official: true
+      },
+      {
+        id: 'official-6',
+        title: `Diccionario del patio`,
+        text: `Diccionario del patio: «Migaja» (f.) — Residuo diminuto que atrae a 14 palomas hambrientas y deja 0 excusas válidas cuando el basurero está a 12 pasos.`,
+        tone: 'pink',
+        likes: 27,
+        official: true
+      }
+    ];
+
+    let appState = {
+      runnerBest: 0,
+      sorterBest: 0,
+      catcherBest: 0,
+      puzzleSolvedCount: 0,
+      puzzleBestTimes: { '3': null, '4': null },
+      physicsDone: false,
+      totalAccumulatedPoints: 0,
+      likedIds: [],
+      officialLikeCounts: {},
+      customMemes: [],
+      diplomaName: `Estudiante Benigno Malo`,
+      diplomaCourse: `1.º BGU «C»`,
+      soundEnabled: true
+    };
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op if host rejects transient call
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === 'object') {
+            appState = Object.assign({}, appState, loaded);
+            if (!Array.isArray(appState.likedIds)) appState.likedIds = [];
+            if (!Array.isArray(appState.customMemes)) appState.customMemes = [];
+            if (!appState.officialLikeCounts || typeof appState.officialLikeCounts !== 'object') appState.officialLikeCounts = {};
+            if (!appState.puzzleBestTimes || typeof appState.puzzleBestTimes !== 'object') appState.puzzleBestTimes = { '3': null, '4': null };
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+    }
+
+    // =========================================================================
+    // KAWAII SYNTHESIZED SOUND ENGINE (Web Audio API — zero external assets)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playTone(freq, duration, type, volume) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume || 0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.12));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (duration || 0.12));
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const btn = document.getElementById('btn-sound-toggle');
+      const lbl = document.getElementById('sound-label');
+      if (btn) btn.setAttribute('aria-pressed', String(appState.soundEnabled));
+      if (lbl) lbl.textContent = appState.soundEnabled ? `Sonido: ON` : `Sonido: OFF`;
+      if (appState.soundEnabled) playTone(580, 0.1, 'triangle', 0.08);
+      saveAppState();
+    }
+
+    // =========================================================================
+    // HUD & DIPLOMA SYNC
+    // =========================================================================
+    function getRankName(pts) {
+      if (pts >= 800) return `Leyenda Eco-Paloma`;
+      if (pts >= 400) return `Campeón Cancha Azul`;
+      if (pts >= 150) return `Guardián Sin Migajas`;
+      return `Aprendiz EcoAcción`;
+    }
+
+    function refreshGlobalHud() {
+      const total = appState.totalAccumulatedPoints;
+      const rank = getRankName(total);
+
+      const hudTotal = document.getElementById('hud-total-score');
+      const hudBest = document.getElementById('hud-runner-best');
+      const hudRank = document.getElementById('hud-rank-label');
+      const runnerBestEl = document.getElementById('runner-best');
+      const catcherBestEl = document.getElementById('catcher-best');
+      const dipPts = document.getElementById('diploma-points-badge');
+      const dipRank = document.getElementById('diploma-rank-badge');
+
+      if (hudTotal) hudTotal.textContent = String(total);
+      if (hudBest) hudBest.textContent = String(appState.runnerBest);
+      if (hudRank) hudRank.textContent = rank;
+      if (runnerBestEl) runnerBestEl.textContent = String(appState.runnerBest);
+      if (catcherBestEl) catcherBestEl.textContent = String(appState.catcherBest);
+      if (dipPts) dipPts.textContent = `${total} Puntos EcoAcción`;
+      if (dipRank) dipRank.textContent = `Rango: ${rank}`;
+    }
+
+    function addGlobalPoints(pts) {
+      if (pts <= 0) return;
+      appState.totalAccumulatedPoints += pts;
+      refreshGlobalHud();
+    }
+
+    // =========================================================================
+    // JUEGO 1: VUELO ECO-PALOMA PRO (RUNNER INFINITO)
+    // =========================================================================
+    const runnerCanvas = document.getElementById('runner-canvas');
+    const runnerCtx = runnerCanvas ? runnerCanvas.getContext('2d') : null;
+
+    const runnerState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      speed: 5.2,
+      frame: 0,
+      pigeon: { x: 110, y: 214, vy: 0, w: 46, h: 42, jumpsLeft: 2 },
+      groundY: 254,
+      obstacles: [],
+      collectibles: [],
+      particles: [],
+      clouds: [
+        { x: 140, y: 55, r: 22 },
+        { x: 460, y: 42, r: 28 },
+        { x: 780, y: 68, r: 20 }
+      ],
+      animId: null
+    };
+
+    function spawnRunnerParticle(x, y, color) {
+      for (let i = 0; i < 6; i++) {
+        runnerState.particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: (Math.random() - 0.8) * 4.5,
+          life: 24,
+          color
+        });
+      }
+    }
+
+    function drawRunnerScene() {
+      if (!runnerCtx || !runnerCanvas) return;
+      const w = runnerCanvas.width;
+      const h = runnerCanvas.height;
+      const ctx = runnerCtx;
+
+      const skyBg = getCssVar('--pastel-sky');
+      const canchaBlue = getCssVar('--cancha-blue');
+      const lineWhite = getCssVar('--surface-container-low');
+      const ink = getCssVar('--on-surface');
+      const sage = getCssVar('--primary');
+      const pink = getCssVar('--secondary');
+      const mustard = getCssVar('--mustard-fill');
+      const pigeonBody = getCssVar('--pigeon-body');
+      const pigeonWing = getCssVar('--pigeon-wing');
+      const beak = getCssVar('--pigeon-beak');
+      const cheek = getCssVar('--pigeon-cheek');
+
+      // Sky
+      ctx.fillStyle = skyBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft Clouds
+      ctx.fillStyle = lineWhite;
+      runnerState.clouds.forEach((c) => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.arc(c.x + c.r * 0.8, c.y + 4, c.r * 0.72, 0, Math.PI * 2);
+        ctx.arc(c.x - c.r * 0.7, c.y + 6, c.r * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Cancha Azul Floor
+      ctx.fillStyle = canchaBlue;
+      ctx.fillRect(0, runnerState.groundY, w, h - runnerState.groundY);
+      ctx.fillStyle = lineWhite;
+      ctx.fillRect(0, runnerState.groundY, w, 4);
+
+      // Dashed court markings
+      ctx.strokeStyle = lineWhite;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([18, 16]);
+      ctx.lineDashOffset = (runnerState.frame * runnerState.speed) % 34;
+      ctx.beginPath();
+      ctx.moveTo(0, runnerState.groundY + 24);
+      ctx.lineTo(w, runnerState.groundY + 24);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Collectibles (Migajas & Reciclaje)
+      runnerState.collectibles.forEach((item) => {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+        if (item.kind === 'crumb') {
+          ctx.fillStyle = mustard;
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('+10', 0, -14);
+        } else {
+          ctx.fillStyle = sage;
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2.5;
+          roundedPath(ctx, -12, -14, 24, 28, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = lineWhite;
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('R', 0, 4);
+          ctx.fillStyle = sage;
+          ctx.fillText('+25', 0, -19);
+        }
+        ctx.restore();
+      });
+
+      // Obstacles (Fundas plásticas & Botellas PET)
+      runnerState.obstacles.forEach((ob) => {
+        ctx.save();
+        ctx.translate(ob.x, ob.y);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.5;
+        if (ob.kind === 'bag') {
+          // Flying plastic bag
+          ctx.fillStyle = pink;
+          ctx.beginPath();
+          ctx.moveTo(-16, -8);
+          ctx.quadraticCurveTo(0, -24, 16, -8);
+          ctx.lineTo(19, 18);
+          ctx.lineTo(-19, 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = lineWhite;
+          ctx.font = 'bold 10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('FUNDA', 0, 8);
+        } else {
+          // PET Plastic Bottle
+          ctx.fillStyle = lineWhite;
+          roundedPath(ctx, -11, -18, 22, 36, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = getCssVar('--tertiary');
+          ctx.fillRect(-10, -4, 20, 12);
+          ctx.fillRect(-5, -24, 10, 6);
+        }
+        ctx.restore();
+      });
+
+      // Kawaii Pigeon Player
+      const p = runnerState.pigeon;
+      ctx.save();
+      ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+      const tilt = Math.max(-0.32, Math.min(0.28, p.vy * 0.03));
+      ctx.rotate(tilt);
+
+      // Body
+      ctx.fillStyle = pigeonBody;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 21, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Flapping Wing
+      const wingOffset = Math.sin(runnerState.frame * 0.38) * 5;
+      ctx.fillStyle = pigeonWing;
+      ctx.beginPath();
+      ctx.ellipse(-4, 4 + wingOffset * 0.5, 11, 7, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Eco Scarf
+      ctx.fillStyle = sage;
+      ctx.fillRect(-10, 4, 22, 6);
+
+      // Eye + Cheek + Beak
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.arc(10, -5, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cheek;
+      ctx.beginPath();
+      ctx.ellipse(6, 0, 4, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = beak;
+      ctx.beginPath();
+      ctx.moveTo(19, -4);
+      ctx.lineTo(29, -1);
+      ctx.lineTo(19, 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Particles
+      runnerState.particles.forEach((pt) => {
+        ctx.fillStyle = pt.color;
+        ctx.globalAlpha = Math.max(0, pt.life / 24);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      // Overlay when idle or Game Over
+      if (!runnerState.running) {
+        ctx.fillStyle = getCssVar('--overlay-scrim');
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = lineWhite;
+        ctx.textAlign = 'center';
+        ctx.font = '900 28px "DM Sans", sans-serif';
+        const title = runnerState.gameOver
+          ? `¡Chocaste con plástico! Puntos: ${runnerState.score}`
+          : `¡Ayuda a la Palomita a limpiar la Cancha Azul!`;
+        ctx.fillText(title, w / 2, h / 2 - 12);
+        ctx.font = '600 16px "DM Sans", sans-serif';
+        ctx.fillText(`Toca la pantalla o pulsa Espacio / Iniciar para volar (doble salto disponible)`, w / 2, h / 2 + 22);
+      }
+    }
+
+    function updateRunner() {
+      if (!runnerState.running) {
+        drawRunnerScene();
+        return;
+      }
+      runnerState.frame += 1;
+      runnerState.speed = Math.min(11.5, 5.2 + runnerState.score / 220);
+
+      // Clouds parallax
+      runnerState.clouds.forEach((c) => {
+        c.x -= runnerState.speed * 0.25;
+        if (c.x < -60) c.x = (runnerCanvas ? runnerCanvas.width : 960) + 60;
+      });
+
+      // Pigeon physics
+      const p = runnerState.pigeon;
+      p.vy += 0.62;
+      p.y += p.vy;
+      if (p.y >= runnerState.groundY - p.h) {
+        p.y = runnerState.groundY - p.h;
+        p.vy = 0;
+        p.jumpsLeft = 2;
+      }
+      if (p.y < 14) {
+        p.y = 14;
+        p.vy = 1;
+      }
+
+      // Spawn obstacles
+      if (runnerState.frame % Math.max(46, Math.floor(88 - runnerState.speed * 3)) === 0) {
+        const isFlyingBag = Math.random() < 0.42;
+        runnerState.obstacles.push({
+          x: (runnerCanvas ? runnerCanvas.width : 960) + 40,
+          y: isFlyingBag ? runnerState.groundY - 76 - Math.random() * 48 : runnerState.groundY - 22,
+          kind: isFlyingBag ? 'bag' : 'bottle',
+          r: 17
+        });
+      }
+
+      // Spawn collectibles
+      if (runnerState.frame % 62 === 25) {
+        const isBin = Math.random() < 0.3;
+        runnerState.collectibles.push({
+          x: (runnerCanvas ? runnerCanvas.width : 960) + 40,
+          y: runnerState.groundY - 38 - Math.random() * 96,
+          kind: isBin ? 'bin' : 'crumb',
+          pts: isBin ? 25 : 10,
+          r: 16
+        });
+      }
+
+      const px = p.x + p.w / 2;
+      const py = p.y + p.h / 2;
+
+      // Update collectibles
+      for (let i = runnerState.collectibles.length - 1; i >= 0; i--) {
+        const c = runnerState.collectibles[i];
+        c.x -= runnerState.speed;
+        const dist = Math.hypot(px - c.x, py - c.y);
+        if (dist < 30) {
+          runnerState.score += c.pts;
+          addGlobalPoints(c.pts);
+          playTone(c.kind === 'bin' ? 780 : 620, 0.11, 'triangle', 0.08);
+          spawnRunnerParticle(c.x, c.y, c.kind === 'bin' ? getCssVar('--primary') : getCssVar('--mustard-fill'));
+          runnerState.collectibles.splice(i, 1);
+          continue;
+        }
+        if (c.x < -40) runnerState.collectibles.splice(i, 1);
+      }
+
+      // Update obstacles & collision
+      for (let i = runnerState.obstacles.length - 1; i >= 0; i--) {
+        const ob = runnerState.obstacles[i];
+        ob.x -= runnerState.speed;
+        const dist = Math.hypot(px - ob.x, py - ob.y);
+        if (dist < 26) {
+          runnerState.running = false;
+          runnerState.gameOver = true;
+          playTone(190, 0.25, 'sawtooth', 0.09);
+          if (runnerState.score > appState.runnerBest) {
+            appState.runnerBest = runnerState.score;
+          }
+          refreshGlobalHud();
+          saveAppState();
+          drawRunnerScene();
+          return;
+        }
+        if (ob.x < -40) {
+          runnerState.score += 2;
+          runnerState.obstacles.splice(i, 1);
+        }
+      }
+
+      // Particles
+      for (let i = runnerState.particles.length - 1; i >= 0; i--) {
+        const pt = runnerState.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life -= 1;
+        if (pt.life <= 0) runnerState.particles.splice(i, 1);
+      }
+
+      // Update UI counters
+      const scoreEl = document.getElementById('runner-score');
+      const speedEl = document.getElementById('runner-speed-readout');
+      if (scoreEl) scoreEl.textContent = String(runnerState.score);
+      if (speedEl) speedEl.textContent = `Velocidad: ${(runnerState.speed / 5.2).toFixed(1)}x · Toca o pulsa Espacio`;
+
+      drawRunnerScene();
+      runnerState.animId = requestAnimationFrame(updateRunner);
+    }
+
+    function startRunnerGame() {
+      cancelAnimationFrame(runnerState.animId);
+      runnerState.running = true;
+      runnerState.gameOver = false;
+      runnerState.score = 0;
+      runnerState.speed = 5.2;
+      runnerState.frame = 0;
+      runnerState.pigeon = { x: 110, y: runnerState.groundY - 42, vy: 0, w: 46, h: 42, jumpsLeft: 2 };
+      runnerState.obstacles = [];
+      runnerState.collectibles = [];
+      runnerState.particles = [];
+      const scoreEl = document.getElementById('runner-score');
+      if (scoreEl) scoreEl.textContent = '0';
+      playTone(520, 0.1, 'sine', 0.08);
+      runnerState.animId = requestAnimationFrame(updateRunner);
+    }
+
+    function triggerRunnerJump() {
+      if (!runnerState.running) {
+        startRunnerGame();
+        return;
+      }
+      if (runnerState.pigeon.jumpsLeft > 0) {
+        runnerState.pigeon.vy = -11.4;
+        runnerState.pigeon.jumpsLeft -= 1;
+        playTone(460, 0.09, 'sine', 0.06);
+      }
+    }
+
+    if (runnerCanvas) {
+      runnerCanvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        triggerRunnerJump();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        if (runnerState.running || document.activeElement === runnerCanvas) {
+          e.preventDefault();
+          triggerRunnerJump();
+        }
+      }
+    });
+
+    // =========================================================================
+    // JUEGO 2: ROMPECABEZAS ECO-PALOMA (ECO-PUZZLE DESLIZANTE SOLVABLE)
+    // =========================================================================
+    const puzzleState = {
+      size: 3,
+      tiles: [],
+      moves: 0,
+      seconds: 0,
+      timerId: null,
+      solved: false,
+      masterCanvas: document.createElement('canvas')
+    };
+
+    function paintPuzzleArtwork(sceneName) {
+      const mc = puzzleState.masterCanvas;
+      mc.width = 360;
+      mc.height = 360;
+      const ctx = mc.getContext('2d');
+      if (!ctx) return;
+
+      const ink = getCssVar('--on-surface');
+      const white = getCssVar('--surface-container-low');
+      const sage = getCssVar('--primary');
+      const pastelSage = getCssVar('--pastel-sage');
+      const pink = getCssVar('--secondary');
+      const pastelPink = getCssVar('--pastel-pink');
+      const sky = getCssVar('--pastel-sky');
+      const canchaBlue = getCssVar('--cancha-blue');
+      const mustard = getCssVar('--mustard-fill');
+      const pigeonBody = getCssVar('--pigeon-body');
+      const pigeonWing = getCssVar('--pigeon-wing');
+      const beak = getCssVar('--pigeon-beak');
+
+      // Background
+      ctx.fillStyle = sceneName === 'cancha' ? sky : sceneName === 'patrol' ? pastelSage : pastelPink;
+      ctx.fillRect(0, 0, 360, 360);
+
+      // Sun
+      ctx.fillStyle = mustard;
+      ctx.beginPath();
+      ctx.arc(290, 68, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ground / Cancha Azul
+      ctx.fillStyle = sceneName === 'patrol' ? sage : canchaBlue;
+      ctx.fillRect(0, 240, 360, 120);
+      ctx.strokeStyle = white;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 255, 320, 85);
+
+      if (sceneName === 'pigeon' || sceneName === 'cancha') {
+        // Big Kawaii Pigeon
+        ctx.fillStyle = pigeonBody;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(168, 195, 75, 68, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = pigeonWing;
+        ctx.beginPath();
+        ctx.ellipse(145, 205, 42, 28, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Scarf
+        ctx.fillStyle = sage;
+        ctx.fillRect(112, 165, 112, 18);
+        ctx.strokeRect(112, 165, 112, 18);
+
+        // Eyes & Beak
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.arc(195, 148, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pink;
+        ctx.beginPath();
+        ctx.ellipse(180, 158, 11, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = beak;
+        ctx.beginPath();
+        ctx.moveTo(234, 150);
+        ctx.lineTo(266, 158);
+        ctx.lineTo(234, 168);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Patrulla Verde Students + Eco Bin
+        ctx.fillStyle = canchaBlue;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5;
+        roundedPath(ctx, 75, 175, 95, 100, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = mustard;
+        ctx.beginPath();
+        ctx.arc(122, 130, 44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        ctx.arc(108, 128, 5, 0, Math.PI * 2);
+        ctx.arc(136, 128, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eco Bin
+        ctx.fillStyle = sage;
+        roundedPath(ctx, 215, 180, 80, 95, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = white;
+        ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ECO', 255, 236);
+      }
+
+      // Decorative Caption Banner
+      ctx.fillStyle = white;
+      roundedPath(ctx, 45, 22, 210, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = ink;
+      ctx.font = '900 16px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BENIGNO MALO · ECO', 150, 46);
+
+      // Update miniature preview
+      const prev = document.getElementById('puzzle-preview');
+      if (prev) {
+        const pctx = prev.getContext('2d');
+        if (pctx) {
+          pctx.clearRect(0, 0, prev.width, prev.height);
+          pctx.drawImage(mc, 0, 0, prev.width, prev.height);
+        }
+      }
+    }
+
+    function isPuzzleSolvable(arr, n) {
+      let inv = 0;
+      const flat = arr.filter((v) => v !== 0);
+      for (let i = 0; i < flat.length; i++) {
+        for (let j = i + 1; j < flat.length; j++) {
+          if (flat[i] > flat[j]) inv++;
+        }
+      }
+      if (n % 2 === 1) return inv % 2 === 0;
+      const emptyIdx = arr.indexOf(0);
+      const rowFromBottom = n - Math.floor(emptyIdx / n);
+      return (rowFromBottom % 2 === 0) ? (inv % 2 === 1) : (inv % 2 === 0);
+    }
+
+    function isAlreadySolved(arr) {
+      for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] !== i + 1) return false;
+      }
+      return arr[arr.length - 1] === 0;
+    }
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function initPuzzle() {
+      const sceneSel = document.getElementById('puzzle-scene');
+      const sizeSel = document.getElementById('puzzle-size');
+      const sceneName = sceneSel ? sceneSel.value : 'pigeon';
+      const n = sizeSel ? Number(sizeSel.value) : 3;
+
+      puzzleState.size = n;
+      puzzleState.moves = 0;
+      puzzleState.seconds = 0;
+      puzzleState.solved = false;
+      clearInterval(puzzleState.timerId);
+      puzzleState.timerId = null;
+
+      paintPuzzleArtwork(sceneName);
+
+      // Build solved array then shuffle reliably
+      const total = n * n;
+      const arr = [];
+      for (let i = 1; i < total; i++) arr.push(i);
+      arr.push(0);
+
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+      } while (!isPuzzleSolvable(arr, n) || isAlreadySolved(arr));
+
+      puzzleState.tiles = arr;
+
+      const timerEl = document.getElementById('puzzle-timer');
+      const movesEl = document.getElementById('puzzle-moves');
+      const statusEl = document.getElementById('puzzle-status');
+      const bestEl = document.getElementById('puzzle-best-label');
+      if (timerEl) timerEl.textContent = '00:00';
+      if (movesEl) movesEl.textContent = '0';
+      if (statusEl) statusEl.textContent = `Toca una ficha junto al espacio vacío para deslizarla.`;
+      const bestSec = appState.puzzleBestTimes[String(n)];
+      if (bestEl) bestEl.textContent = bestSec ? `Mejor marca (${n}×${n}): ${formatTimer(bestSec)}` : `Mejor marca (${n}×${n}): —`;
+
+      renderPuzzleBoard();
+    }
+
+    function renderPuzzleBoard() {
+      const board = document.getElementById('puzzle-board');
+      if (!board) return;
+      const n = puzzleState.size;
+      board.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+      board.innerHTML = '';
+
+      const tileSourceSize = 360 / n;
+
+      puzzleState.tiles.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = val === 0 ? 'puzzle-tile is-empty' : 'puzzle-tile';
+        btn.setAttribute('aria-label', val === 0 ? `Espacio vacío` : `Ficha ${val}`);
+        if (val !== 0) {
+          btn.onclick = function () { movePuzzleTile(idx); };
+          const c = document.createElement('canvas');
+          c.width = 120;
+          c.height = 120;
+          const tctx = c.getContext('2d');
+          if (tctx) {
+            const origIdx = val - 1;
+            const sx = (origIdx % n) * tileSourceSize;
+            const sy = Math.floor(origIdx / n) * tileSourceSize;
+            tctx.drawImage(puzzleState.masterCanvas, sx, sy, tileSourceSize, tileSourceSize, 0, 0, 120, 120);
+          }
+          btn.appendChild(c);
+
+          const num = document.createElement('span');
+          num.className = 'tile-num';
+          num.textContent = String(val);
+          btn.appendChild(num);
+        } else {
+          btn.disabled = true;
+        }
+        board.appendChild(btn);
+      });
+    }
+
+    function movePuzzleTile(idx) {
+      if (puzzleState.solved) return;
+      const n = puzzleState.size;
+      const emptyIdx = puzzleState.tiles.indexOf(0);
+      const r1 = Math.floor(idx / n), c1 = idx % n;
+      const r2 = Math.floor(emptyIdx / n), c2 = emptyIdx % n;
+      const manhattan = Math.abs(r1 - r2) + Math.abs(c1 - c2);
+
+      if (manhattan !== 1) return;
+
+      if (!puzzleState.timerId) {
+        puzzleState.timerId = setInterval(function () {
+          puzzleState.seconds += 1;
+          const timerEl = document.getElementById('puzzle-timer');
+          if (timerEl) timerEl.textContent = formatTimer(puzzleState.seconds);
+        }, 1000);
+      }
+
+      const tmp = puzzleState.tiles[idx];
+      puzzleState.tiles[idx] = 0;
+      puzzleState.tiles[emptyIdx] = tmp;
+      puzzleState.moves += 1;
+
+      const movesEl = document.getElementById('puzzle-moves');
+      if (movesEl) movesEl.textContent = String(puzzleState.moves);
+      playTone(540, 0.06, 'sine', 0.05);
+
+      renderPuzzleBoard();
+
+      if (isAlreadySolved(puzzleState.tiles)) {
+        puzzleState.solved = true;
+        clearInterval(puzzleState.timerId);
+        puzzleState.timerId = null;
+        const bonus = n === 4 ? 120 : 60;
+        addGlobalPoints(bonus);
+        appState.puzzleSolvedCount += 1;
+
+        const key = String(n);
+        const prevBest = appState.puzzleBestTimes[key];
+        if (!prevBest || puzzleState.seconds < prevBest) {
+          appState.puzzleBestTimes[key] = puzzleState.seconds;
+        }
+        saveAppState();
+
+        const statusEl = document.getElementById('puzzle-status');
+        const bestEl = document.getElementById('puzzle-best-label');
+        if (statusEl) statusEl.textContent = `¡Completado en ${formatTimer(puzzleState.seconds)} (${puzzleState.moves} movs)! +${bonus} pts EcoAcción.`;
+        if (bestEl) bestEl.textContent = `Mejor marca (${n}×${n}): ${formatTimer(appState.puzzleBestTimes[key])}`;
+        playTone(760, 0.2, 'triangle', 0.1);
+      }
+    }
+
+    // =========================================================================
+    // JUEGO 3: CLASIFICADOR TÁCTIL ECO-BASURA
+    // =========================================================================
+    const WASTE_ITEMS = [
+      { name: `Botella Agua Vivant`, tag: `PET · RIC 1`, formula: `(C₁₀H₈O₄)n`, bin: 'plastic' },
+      { name: `Vaso descartable Vacán`, tag: `Polipropileno · RIC 5`, formula: `(C₃H₆)n`, bin: 'plastic' },
+      { name: `Plato Alegría (9")`, tag: `Poliestireno · RIC 6`, formula: `(C₈H₈)n`, bin: 'plastic' },
+      { name: `Vianda térmica Plasti Útil`, tag: `EPS · RIC 6`, formula: `(C₈H₈)n + pentano`, bin: 'plastic' },
+      { name: `Envoltorio Nucita`, tag: `Laminado BOPP + Al · RIC 7`, formula: `(C₃H₆)n + Al`, bin: 'plastic' },
+      { name: `Hoja usada de cuaderno`, tag: `Celulosa reciclable`, formula: `(C₆H₁₀O₅)n`, bin: 'paper' },
+      { name: `Caja de cartón del bar`, tag: `Cartón limpio`, formula: `Fibra de celulosa`, bin: 'paper' },
+      { name: `Folleto de campaña impreso`, tag: `Papel bond`, formula: `Celulosa`, bin: 'paper' },
+      { name: `Migajas de pan del receso`, tag: `Residuo orgánico`, formula: `Almidón natural`, bin: 'organic' },
+      { name: `Cáscara de banano`, tag: `Compostable rápido`, formula: `Materia orgánica`, bin: 'organic' },
+      { name: `Corazón de manzana`, tag: `Orgánico patio`, formula: `Biomasa vegetal`, bin: 'organic' },
+      { name: `Vaso compostable de PLA`, tag: `Biopolímero Química Verde`, formula: `Enlaces éster (-COO-)`, bin: 'organic' }
+    ];
+
+    const sorterState = {
+      active: false,
+      timeLeft: 45,
+      score: 0,
+      streak: 0,
+      currentItem: null,
+      timerId: null
+    };
+
+    function pickNextWasteItem() {
+      const idx = Math.floor(Math.random() * WASTE_ITEMS.length);
+      sorterState.currentItem = WASTE_ITEMS[idx];
+      const tagEl = document.getElementById('sorter-item-tag');
+      const nameEl = document.getElementById('sorter-item-name');
+      const formEl = document.getElementById('sorter-item-formula');
+      if (tagEl) tagEl.textContent = sorterState.currentItem.tag;
+      if (nameEl) nameEl.textContent = sorterState.currentItem.name;
+      if (formEl) formEl.textContent = sorterState.currentItem.formula;
+    }
+
+    function startSorterGame() {
+      clearInterval(sorterState.timerId);
+      sorterState.active = true;
+      sorterState.timeLeft = 45;
+      sorterState.score = 0;
+      sorterState.streak = 0;
+
+      const tEl = document.getElementById('sorter-time');
+      const sEl = document.getElementById('sorter-score');
+      const stEl = document.getElementById('sorter-streak');
+      const fbEl = document.getElementById('sorter-feedback');
+      const btn = document.getElementById('btn-sorter-start');
+      if (tEl) tEl.textContent = '45';
+      if (sEl) sEl.textContent = '0';
+      if (stEl) stEl.textContent = '0';
+      if (fbEl) {
+        fbEl.className = 'status-note';
+        fbEl.textContent = `¡Arrastra o toca el contenedor correcto!`;
+      }
+      if (btn) btn.textContent = `Reiniciar Contrarreloj`;
+
+      pickNextWasteItem();
+      playTone(580, 0.1, 'triangle', 0.08);
+
+      sorterState.timerId = setInterval(function () {
+        sorterState.timeLeft -= 1;
+        const timeEl = document.getElementById('sorter-time');
+        if (timeEl) timeEl.textContent = String(sorterState.timeLeft);
+        if (sorterState.timeLeft <= 0) {
+          clearInterval(sorterState.timerId);
+          sorterState.active = false;
+          if (sorterState.score > appState.sorterBest) {
+            appState.sorterBest = sorterState.score;
+          }
+          saveAppState();
+          const msg = document.getElementById('sorter-feedback');
+          if (msg) {
+            msg.className = 'status-note';
+            msg.textContent = `¡Tiempo terminado! Lograste ${sorterState.score} puntos clasificadores (Récord: ${appState.sorterBest}).`;
+          }
+          playTone(680, 0.25, 'triangle', 0.1);
+        }
+      }, 1000);
+    }
+
+    function handleBinSort(chosenBin) {
+      if (!sorterState.active || !sorterState.currentItem) {
+        startSorterGame();
+        return;
+      }
+      const fbEl = document.getElementById('sorter-feedback');
+      const sEl = document.getElementById('sorter-score');
+      const stEl = document.getElementById('sorter-streak');
+
+      if (chosenBin === sorterState.currentItem.bin) {
+        sorterState.streak += 1;
+        const earned = 15 + Math.min(15, sorterState.streak * 2);
+        sorterState.score += earned;
+        addGlobalPoints(earned);
+        playTone(720, 0.09, 'triangle', 0.08);
+        if (fbEl) {
+          fbEl.className = 'status-note';
+          fbEl.textContent = `¡Correcto! ${sorterState.currentItem.name} (+${earned} pts)`;
+        }
+      } else {
+        sorterState.streak = 0;
+        sorterState.score = Math.max(0, sorterState.score - 5);
+        playTone(210, 0.14, 'sawtooth', 0.07);
+        if (fbEl) {
+          fbEl.className = 'status-note is-error';
+          fbEl.textContent = `Ups: ${sorterState.currentItem.name} no pertenece ahí (-5 pts).`;
+        }
+      }
+
+      if (sEl) sEl.textContent = String(sorterState.score);
+      if (stEl) stEl.textContent = String(sorterState.streak);
+      pickNextWasteItem();
+    }
+
+    // Pointer-based Drag & Drop on Waste Card (Touch & Mouse)
+    (function setupWasteDrag() {
+      const card = document.getElementById('sorter-active-card');
+      if (!card) return;
+      let dragging = false;
+      let startX = 0, startY = 0;
+
+      card.addEventListener('pointerdown', function (e) {
+        if (!sorterState.active) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        if (typeof card.setPointerCapture === 'function') {
+          try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        card.style.zIndex = '20';
+      });
+
+      card.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        card.style.transform = `translate(${dx}px, ${dy}px) scale(1.04)`;
+
+        document.querySelectorAll('.eco-bin-btn').forEach((b) => b.classList.remove('is-drop-target'));
+        if (typeof document.elementsFromPoint === 'function') {
+          const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList && el.classList.contains('eco-bin-btn'));
+          if (hit) hit.classList.add('is-drop-target');
+        }
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transform = '';
+        card.style.zIndex = '';
+        document.querySelectorAll('.eco-bin-btn').forEach((b) => b.classList.remove('is-drop-target'));
+        if (typeof document.elementsFromPoint === 'function') {
+          const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList && el.classList.contains('eco-bin-btn'));
+          if (hit && hit.dataset.bin) {
+            handleBinSort(hit.dataset.bin);
+          }
+        }
+      }
+
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+    })();
+
+    // =========================================================================
+    // JUEGO 4: ATRAPA LA PALOMA (AGILIDAD TÁCTIL)
+    // =========================================================================
+    const ZONES = [
+      `Cancha Azul`, `Bar Escolar`, `Gradas`,
+      `Patio Norte`, `Pasillo 1.º C`, `Jardín`,
+      `Punto Verde`, `Pérgola`, `Entrada`
+    ];
+
+    const catcherState = {
+      active: false,
+      timeLeft: 30,
+      score: 0,
+      activeIdx: -1,
+      activeType: 'normal', // normal | golden | student
+      timerId: null,
+      spawnId: null
+    };
+
+    function buildCatcherGrid() {
+      const grid = document.getElementById('catcher-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      ZONES.forEach((zone, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'catcher-hole';
+        btn.dataset.idx = String(i);
+        btn.onclick = function () { hitCatcherHole(i); };
+        btn.innerHTML = `<span class="hole-zone-label">${zone}</span><span class="catcher-slot"></span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCatcherSlots() {
+      const holes = document.querySelectorAll('.catcher-hole');
+      holes.forEach((hole, i) => {
+        hole.classList.remove('has-pigeon', 'has-golden', 'has-student');
+        const slot = hole.querySelector('.catcher-slot');
+        if (!slot) return;
+        if (i !== catcherState.activeIdx || !catcherState.active) {
+          slot.innerHTML = '';
+          return;
+        }
+        if (catcherState.activeType === 'student') {
+          hole.classList.add('has-student');
+          slot.innerHTML = `<div class="pop-sprite"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="30" r="16" fill="var(--pastel-mustard)" stroke="var(--on-surface)" stroke-width="3"/><path d="M22 68 C22 50, 58 50, 58 68 Z" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="34" cy="30" r="2.5" fill="var(--on-surface)"/><circle cx="46" cy="30" r="2.5" fill="var(--on-surface)"/></svg><span class="label-mono">Patrulla (-10)</span></div>`;
+        } else if (catcherState.activeType === 'golden') {
+          hole.classList.add('has-golden');
+          slot.innerHTML = `<div class="pop-sprite"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="44" rx="22" ry="18" fill="var(--mustard-fill)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="48" cy="38" r="3" fill="var(--on-surface)"/><polygon points="58,39 68,42 58,45" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/></svg><span class="label-mono">Dorada (+30)</span></div>`;
+        } else {
+          hole.classList.add('has-pigeon');
+          slot.innerHTML = `<div class="pop-sprite"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="44" rx="22" ry="18" fill="var(--pigeon-body)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="48" cy="38" r="3" fill="var(--on-surface)"/><polygon points="58,39 68,42 58,45" fill="var(--pigeon-beak)" stroke="var(--on-surface)" stroke-width="2"/></svg><span class="label-mono">¡Atrapa! (+10)</span></div>`;
+        }
+      });
+    }
+
+    function spawnNextCatcher() {
+      if (!catcherState.active) return;
+      let nextIdx = Math.floor(Math.random() * ZONES.length);
+      if (nextIdx === catcherState.activeIdx) nextIdx = (nextIdx + 1) % ZONES.length;
+      catcherState.activeIdx = nextIdx;
+
+      const roll = Math.random();
+      catcherState.activeType = roll < 0.16 ? 'student' : roll < 0.34 ? 'golden' : 'normal';
+      renderCatcherSlots();
+
+      clearTimeout(catcherState.spawnId);
+      const delay = Math.max(520, 1080 - (30 - catcherState.timeLeft) * 16);
+      catcherState.spawnId = setTimeout(spawnNextCatcher, delay);
+    }
+
+    function hitCatcherHole(idx) {
+      if (!catcherState.active || idx !== catcherState.activeIdx) return;
+      const statusEl = document.getElementById('catcher-status');
+      const scoreEl = document.getElementById('catcher-score');
+
+      if (catcherState.activeType === 'student') {
+        catcherState.score = Math.max(0, catcherState.score - 10);
+        playTone(220, 0.14, 'sawtooth', 0.08);
+        if (statusEl) {
+          statusEl.className = 'status-note is-error';
+          statusEl.textContent = `¡Cuidado! Era parte de la Patrulla Verde (-10 pts).`;
+        }
+      } else {
+        const pts = catcherState.activeType === 'golden' ? 30 : 10;
+        catcherState.score += pts;
+        addGlobalPoints(pts);
+        playTone(catcherState.activeType === 'golden' ? 840 : 640, 0.09, 'triangle', 0.08);
+        if (statusEl) {
+          statusEl.className = 'status-note';
+          statusEl.textContent = `¡Paloma alejada de las migajas! +${pts} pts.`;
+        }
+      }
+      if (scoreEl) scoreEl.textContent = String(catcherState.score);
+      catcherState.activeIdx = -1;
+      clearTimeout(catcherState.spawnId);
+      renderCatcherSlots();
+      catcherState.spawnId = setTimeout(spawnNextCatcher, 180);
+    }
+
+    function startCatcherGame() {
+      clearInterval(catcherState.timerId);
+      clearTimeout(catcherState.spawnId);
+      catcherState.active = true;
+      catcherState.timeLeft = 30;
+      catcherState.score = 0;
+
+      const timeEl = document.getElementById('catcher-time');
+      const scoreEl = document.getElementById('catcher-score');
+      const statusEl = document.getElementById('catcher-status');
+      if (timeEl) timeEl.textContent = '30';
+      if (scoreEl) scoreEl.textContent = '0';
+      if (statusEl) {
+        statusEl.className = 'status-note';
+        statusEl.textContent = `¡Rápido! Toca a las palomas antes de que coman migajas.`;
+      }
+
+      spawnNextCatcher();
+      playTone(580, 0.1, 'triangle', 0.08);
+
+      catcherState.timerId = setInterval(function () {
+        catcherState.timeLeft -= 1;
+        const tEl = document.getElementById('catcher-time');
+        if (tEl) tEl.textContent = String(catcherState.timeLeft);
+        if (catcherState.timeLeft <= 0) {
+          clearInterval(catcherState.timerId);
+          clearTimeout(catcherState.spawnId);
+          catcherState.active = false;
+          catcherState.activeIdx = -1;
+          renderCatcherSlots();
+          if (catcherState.score > appState.catcherBest) {
+            appState.catcherBest = catcherState.score;
+          }
+          refreshGlobalHud();
+          saveAppState();
+          const stEl = document.getElementById('catcher-status');
+          if (stEl) {
+            stEl.className = 'status-note';
+            stEl.textContent = `¡Fin de ronda! Lograste ${catcherState.score} pts (Récord: ${appState.catcherBest}).`;
+          }
+          playTone(720, 0.25, 'triangle', 0.1);
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // HERRAMIENTA 5: SIMULADOR DE PASOS CINEMÁTICOS (FÍSICA MRU)
+    // =========================================================================
+    let simAnimId = null;
+
+    function syncDistanceFromSlider(val) {
+      const num = document.getElementById('input-distance');
+      if (num) num.value = val;
+      updatePhysicsOutputs();
+    }
+    function syncDistanceFromNumber(val) {
+      const clamped = Math.max(10, Math.min(15, Number(val) || 10));
+      const slider = document.getElementById('slider-distance');
+      if (slider) slider.value = String(clamped);
+      updatePhysicsOutputs();
+    }
+    function syncStepsFromSlider(val) {
+      const num = document.getElementById('input-steps');
+      if (num) num.value = val;
+      updatePhysicsOutputs();
+    }
+    function syncStepsFromNumber(val) {
+      const clamped = Math.max(10, Math.min(30, Number(val) || 10));
+      const slider = document.getElementById('slider-steps');
+      if (slider) slider.value = String(clamped);
+      updatePhysicsOutputs();
+    }
+    function syncTimeFromSlider(val) {
+      const num = document.getElementById('input-time');
+      if (num) num.value = val;
+      updatePhysicsOutputs();
+    }
+    function syncTimeFromNumber(val) {
+      const clamped = Math.max(5, Math.min(25, Number(val) || 5));
+      const slider = document.getElementById('slider-time');
+      if (slider) slider.value = String(clamped);
+      updatePhysicsOutputs();
+    }
+
+    function updatePhysicsOutputs() {
+      const d = Math.max(10, Math.min(15, Number((document.getElementById('slider-distance') || {}).value) || 12.5));
+      const steps = Math.max(10, Math.min(30, Number((document.getElementById('slider-steps') || {}).value) || 18));
+      const t = Math.max(5, Math.min(25, Number((document.getElementById('slider-time') || {}).value) || 10));
+
+      const speed = d / t;
+      const stride = d / steps;
+      const kmh = speed * 3.6;
+      const cadence = steps / t;
+
+      const spEl = document.getElementById('phys-speed');
+      const stEl = document.getElementById('phys-stride');
+      const kmEl = document.getElementById('phys-kmh');
+      const cdEl = document.getElementById('phys-cadence');
+      const maxTick = document.getElementById('phys-max-tick');
+      const slopeLbl = document.getElementById('phys-slope-lbl');
+
+      if (spEl) spEl.textContent = `${speed.toFixed(2)} m/s`;
+      if (stEl) stEl.textContent = `${stride.toFixed(2)} m`;
+      if (kmEl) kmEl.textContent = `${kmh.toFixed(2)} km/h`;
+      if (cdEl) cdEl.textContent = `${cadence.toFixed(2)} p/s`;
+      if (maxTick) maxTick.textContent = `${d.toFixed(1)} m`;
+      if (slopeLbl) slopeLbl.textContent = speed.toFixed(2);
+
+      renderPhysicsChart(d, t, speed);
+    }
+
+    function renderPhysicsChart(d, t, speed) {
+      const svg = document.getElementById('physics-chart-svg');
+      if (!svg) return;
+      const padL = 44, padR = 24, padT = 18, padB = 30;
+      const w = 460 - padL - padR;
+      const h = 170 - padT - padB;
+
+      const maxT = 25;
+      const maxD = 15;
+      const xEnd = padL + (t / maxT) * w;
+      const yEnd = padT + h - (d / maxD) * h;
+      const yZero = padT + h;
+
+      let markup = '';
+      // Gridlines
+      [0, 5, 10, 15].forEach((mVal) => {
+        const yy = padT + h - (mVal / maxD) * h;
+        markup += `<line x1="${padL}" y1="${yy}" x2="${padL + w}" y2="${yy}" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1"/>`;
+        markup += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${mVal}m</text>`;
+      });
+      [0, 5, 10, 15, 20, 25].forEach((sVal) => {
+        const xx = padL + (sVal / maxT) * w;
+        markup += `<text x="${xx}" y="${padT + h + 18}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${sVal}s</text>`;
+      });
+
+      // Shaded area + MRU Line
+      markup += `<polygon points="${padL},${yZero} ${xEnd},${yEnd} ${xEnd},${yZero}" fill="var(--pastel-sky)" opacity="0.7"/>`;
+      markup += `<line x1="${padL}" y1="${yZero}" x2="${xEnd}" y2="${yEnd}" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>`;
+      markup += `<circle cx="${padL}" cy="${yZero}" r="5" fill="var(--primary)"/>`;
+      markup += `<circle cx="${xEnd}" cy="${yEnd}" r="6" fill="var(--secondary)"/>`;
+      markup += `<text x="${Math.min(xEnd + 8, 370)}" y="${Math.max(yEnd - 8, 16)}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">(${t.toFixed(1)}s, ${d.toFixed(1)}m)</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function runPhysicsSimulation() {
+      cancelAnimationFrame(simAnimId);
+      const d = Math.max(10, Math.min(15, Number((document.getElementById('slider-distance') || {}).value) || 12.5));
+      const t = Math.max(5, Math.min(25, Number((document.getElementById('slider-time') || {}).value) || 10));
+      const walker = document.getElementById('walking-pigeon');
+      const livePos = document.getElementById('phys-live-pos');
+      if (!walker) return;
+
+      // Compress simulation nicely (e.g. 2.5s visual playback proportional to t)
+      const visualMs = Math.max(1800, Math.min(5000, t * 240));
+      const start = performance.now();
+      playTone(520, 0.1, 'triangle', 0.08);
+
+      function step(now) {
+        const elapsed = now - start;
+        const frac = Math.min(1, elapsed / visualMs);
+        const pct = frac * 84;
+        const bob = Math.abs(Math.sin(frac * 18)) * 5;
+        walker.style.left = `${pct}%`;
+        walker.style.transform = `translateX(-15%) translateY(${-bob}px)`;
+        if (livePos) livePos.textContent = `x = ${(d * frac).toFixed(1)} m`;
+
+        if (frac < 1) {
+          simAnimId = requestAnimationFrame(step);
+        } else {
+          walker.style.transform = `translateX(-15%)`;
+          if (!appState.physicsDone) {
+            appState.physicsDone = true;
+            addGlobalPoints(50);
+            saveAppState();
+          }
+          playTone(760, 0.16, 'triangle', 0.09);
+        }
+      }
+      simAnimId = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // MURO DE MEMES E HISTORIAS INTERACTIVO
+    // =========================================================================
+    function renderMemeWall() {
+      const grid = document.getElementById('meme-wall-grid');
+      const badge = document.getElementById('memes-count-badge');
+      if (!grid) return;
+
+      const allCards = [].concat(appState.customMemes, OFFICIAL_MEMES);
+      if (badge) badge.textContent = `${allCards.length} historias en el muro`;
+
+      grid.innerHTML = '';
+      allCards.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = `meme-card tone-${item.tone || 'sage'}`;
+        const isLiked = appState.likedIds.indexOf(item.id) !== -1;
+        const baseLikes = item.official
+          ? (typeof appState.officialLikeCounts[item.id] === 'number' ? appState.officialLikeCounts[item.id] : item.likes)
+          : (item.likes || 0);
+
+        const tagText = item.official ? `Meme Oficial · Grupo 5` : `Aporte de Curso`;
+
+        card.innerHTML = `
+          <div>
+            <div class="meme-head">
+              <span class="label-mono">${tagText}</span>
+              <svg width="28" height="28" viewBox="0 0 60 60" aria-hidden="true">
+                <ellipse cx="30" cy="34" rx="16" ry="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <circle cx="35" cy="30" r="2.2" fill="var(--on-surface)"/>
+                <polygon points="43,31 50,33 43,35" fill="var(--pigeon-beak)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="meme-title" style="margin-top:6px;">${escapeHtml(item.title)}</h3>
+            <p class="meme-quote" style="margin-top:8px;">${escapeHtml(item.text)}</p>
+          </div>
+          <div class="meme-actions">
+            <button type="button" class="meme-btn-sm ${isLiked ? 'is-liked' : ''}" onclick="toggleMemeLike('${item.id}')">
+              <span>Me gusta</span>
+              <span>(${baseLikes})</span>
+            </button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="meme-btn-sm" onclick="copyMemeText('${item.id}', this)">Copiar frase</button>
+              ${item.official ? '' : `<button type="button" class="meme-btn-sm" onclick="deleteCustomMeme('${item.id}', this)">Quitar</button>`}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function findMemeById(id) {
+      return appState.customMemes.find((m) => m.id === id) || OFFICIAL_MEMES.find((m) => m.id === id);
+    }
+
+    function toggleMemeLike(id) {
+      const idx = appState.likedIds.indexOf(id);
+      const item = findMemeById(id);
+      if (!item) return;
+
+      if (item.official) {
+        const current = typeof appState.officialLikeCounts[id] === 'number' ? appState.officialLikeCounts[id] : item.likes;
+        if (idx === -1) {
+          appState.likedIds.push(id);
+          appState.officialLikeCounts[id] = current + 1;
+          playTone(680, 0.08, 'triangle', 0.07);
+        } else {
+          appState.likedIds.splice(idx, 1);
+          appState.officialLikeCounts[id] = Math.max(0, current - 1);
+        }
+      } else {
+        if (idx === -1) {
+          appState.likedIds.push(id);
+          item.likes = (item.likes || 0) + 1;
+          playTone(680, 0.08, 'triangle', 0.07);
+        } else {
+          appState.likedIds.splice(idx, 1);
+          item.likes = Math.max(0, (item.likes || 0) - 1);
+        }
+      }
+      renderMemeWall();
+      saveAppState();
+    }
+
+    function copyMemeText(id, btn) {
+      const item = findMemeById(id);
+      if (!item) return;
+      const fullText = `${item.title} — ${item.text} (#NoMásMigajas #BenignoMalo)`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).catch(function () {});
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = `¡Copiada!`;
+        setTimeout(function () { btn.textContent = prev; }, 1400);
+      }
+      playTone(600, 0.07, 'sine', 0.06);
+    }
+
+    function deleteCustomMeme(id, btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `¿Confirmar?`;
+        return;
+      }
+      appState.customMemes = appState.customMemes.filter((m) => m.id !== id);
+      renderMemeWall();
+      saveAppState();
+    }
+
+    function submitCustomMeme(event) {
+      event.preventDefault();
+      const authorEl = document.getElementById('meme-author');
+      const toneEl = document.getElementById('meme-tone');
+      const textEl = document.getElementById('meme-text');
+      const statusEl = document.getElementById('meme-form-status');
+
+      const author = authorEl ? authorEl.value.trim() : '';
+      const tone = toneEl ? toneEl.value : 'sage';
+      const text = textEl ? textEl.value.trim() : '';
+
+      if (text.length < 8) {
+        if (statusEl) {
+          statusEl.className = 'status-note is-error';
+          statusEl.textContent = `Escribe al menos 8 caracteres para tu meme o compromiso ambiental.`;
+        }
+        return;
+      }
+
+      const newMeme = {
+        id: `custom-${Date.now()}`,
+        title: author || `Estudiante 1.º BGU «C»`,
+        text: text,
+        tone: tone,
+        likes: 1,
+        official: false
+      };
+
+      appState.customMemes.unshift(newMeme);
+      addGlobalPoints(20);
+      if (authorEl) authorEl.value = '';
+      if (textEl) textEl.value = '';
+      if (statusEl) {
+        statusEl.className = 'status-note';
+        statusEl.textContent = `¡Publicado en el muro! (+20 pts EcoAcción ganados).`;
+      }
+      playTone(740, 0.14, 'triangle', 0.09);
+      renderMemeWall();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // DIPLOMA INTERACTIVO + EXPORTACIÓN PNG
+    // =========================================================================
+    function updateDiplomaPreview() {
+      const nameInput = document.getElementById('diploma-name-input');
+      const courseInput = document.getElementById('diploma-course-input');
+      const nameDisp = document.getElementById('diploma-name-display');
+      const courseDisp = document.getElementById('diploma-course-display');
+
+      const nameVal = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : `Estudiante Benigno Malo`;
+      const courseVal = (courseInput && courseInput.value.trim()) ? courseInput.value.trim() : `1.º BGU «C»`;
+
+      appState.diplomaName = nameVal;
+      appState.diplomaCourse = courseVal;
+
+      if (nameDisp) nameDisp.textContent = nameVal;
+      if (courseDisp) courseDisp.textContent = courseVal;
+      saveAppState();
+    }
+
+    function printDiploma() {
+      window.print();
+    }
+
+    function downloadDiplomaPng() {
+      const statusEl = document.getElementById('diploma-status');
+      const c = document.createElement('canvas');
+      c.width = 1400;
+      c.height = 980;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+
+      const bg = getCssVar('--background');
+      const white = getCssVar('--surface-container-low');
+      const sage = getCssVar('--primary');
+      const pastelSage = getCssVar('--pastel-sage');
+      const pink = getCssVar('--secondary');
+      const mustard = getCssVar('--pastel-mustard');
+      const mustardInk = getCssVar('--on-mustard-container');
+      const ink = getCssVar('--on-surface');
+      const muted = getCssVar('--on-surface-variant');
+      const sky = getCssVar('--pastel-sky');
+
+      // Outer Card
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = white;
+      ctx.strokeStyle = sage;
+      ctx.lineWidth = 14;
+      roundedPath(ctx, 44, 44, c.width - 88, c.height - 88, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = getCssVar('--mustard-fill');
+      ctx.lineWidth = 4;
+      ctx.strokeRect(72, 72, c.width - 144, c.height - 144);
+
+      // Header Ribbon
+      ctx.fillStyle = mustard;
+      roundedPath(ctx, 350, 118, 700, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = mustardInk;
+      ctx.font = '700 20px "Geist Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('COLEGIO DE BACHILLERATO «BENIGNO MALO» · CUENCA', 700, 149);
+
+      // Main Title
+      ctx.fillStyle = sage;
+      ctx.font = '900 48px "DM Sans", sans-serif';
+      ctx.fillText('DIPLOMA DE CAMPEÓN ECO-PALOMA', 700, 246);
+
+      ctx.fillStyle = muted;
+      ctx.font = '500 24px "DM Sans", sans-serif';
+      ctx.fillText('El Grupo N.º 5 de 1.º BGU «C» reconoce con orgullo a:', 700, 315);
+
+      // Recipient Name
+      ctx.fillStyle = pink;
+      ctx.font = '900 58px "DM Sans", sans-serif';
+      ctx.fillText(appState.diplomaName, 700, 415);
+
+      ctx.strokeStyle = getCssVar('--outline-variant');
+      ctx.lineWidth = 4;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(260, 440);
+      ctx.lineTo(1140, 440);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Description
+      ctx.fillStyle = ink;
+      ctx.font = '500 25px "DM Sans", sans-serif';
+      ctx.fillText(`Estudiante de ${appState.diplomaCourse}, por completar los retos de`, 700, 510);
+      ctx.fillText('«¡No más migajas! — EcoAcción Arcade» y cuidar la cancha azul.', 700, 548);
+
+      // Score & Rank Pills
+      ctx.fillStyle = pastelSage;
+      roundedPath(ctx, 270, 610, 380, 62, 31);
+      ctx.fill();
+      ctx.fillStyle = sage;
+      ctx.font = '800 24px "DM Sans", sans-serif';
+      ctx.fillText(`${appState.totalAccumulatedPoints} Puntos EcoAcción`, 460, 650);
+
+      ctx.fillStyle = sky;
+      roundedPath(ctx, 700, 610, 430, 62, 31);
+      ctx.fill();
+      ctx.fillStyle = getCssVar('--on-tertiary-container');
+      ctx.fillText(`Rango: ${getRankName(appState.totalAccumulatedPoints)}`, 915, 650);
+
+      // Seal Circle
+      ctx.fillStyle = sage;
+      ctx.beginPath();
+      ctx.arc(700, 775, 52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = getCssVar('--mustard-fill');
+      ctx.lineWidth = 6;
+      ctx.stroke();
+      ctx.fillStyle = white;
+      ctx.font = '900 20px "DM Sans", sans-serif';
+      ctx.fillText('ECO-5', 700, 782);
+
+      // Signatures
+      ctx.fillStyle = muted;
+      ctx.font = '700 18px "DM Sans", sans-serif';
+      ctx.fillText('Grupo 5 · 1.º BGU «C» (Noviembre 2026)', 340, 810);
+      ctx.fillText('«Un mundo sin migajas es mejor»', 1060, 810);
+
+      const dataUrl = typeof c.toDataURL === 'function' ? c.toDataURL('image/png') : null;
+      if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf(',') === -1) {
+        if (statusEl) statusEl.textContent = `Vista previa lista. Usa «Imprimir» o abre en navegador para exportar PNG.`;
+        return;
+      }
+      const base64 = dataUrl.split(',')[1];
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: 'diploma-eco-paloma.png'
+        });
+        if (statusEl) statusEl.textContent = `¡Diploma PNG generado y descargado!`;
+      } else {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = 'diploma-eco-paloma.png';
+        link.click();
+        if (statusEl) statusEl.textContent = `¡Diploma PNG descargado!`;
+      }
+      playTone(800, 0.2, 'triangle', 0.1);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+
+      // Hydrate UI from saved state
+      const nameInput = document.getElementById('diploma-name-input');
+      const courseInput = document.getElementById('diploma-course-input');
+      if (nameInput && appState.diplomaName) nameInput.value = appState.diplomaName;
+      if (courseInput && appState.diplomaCourse) courseInput.value = appState.diplomaCourse;
+
+      const soundBtn = document.getElementById('btn-sound-toggle');
+      const soundLbl = document.getElementById('sound-label');
+      if (soundBtn) soundBtn.setAttribute('aria-pressed', String(appState.soundEnabled));
+      if (soundLbl) soundLbl.textContent = appState.soundEnabled ? `Sonido: ON` : `Sonido: OFF`;
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      drawRunnerScene();
+      initPuzzle();
+      buildCatcherGrid();
+      updatePhysicsOutputs();
+      renderMemeWall();
+      updateDiplomaPreview();
+      refreshGlobalHud();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
